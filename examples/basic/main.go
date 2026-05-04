@@ -34,7 +34,7 @@ type greetTool struct{}
 func (greetTool) Name() string        { return "example.greet" }
 func (greetTool) Description() string { return "Prints a greeting to stdout." }
 
-// echocTool is another trivial Tool included to demonstrate multi-tool
+// echoTool is another trivial Tool included to demonstrate multi-tool
 // registration and listing.
 type echoTool struct{}
 

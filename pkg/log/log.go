@@ -17,6 +17,7 @@ package log
 import (
 	"fmt"
 	"log/slog"
+	"sync"
 )
 
 // Logger is the minimal structured logging interface used throughout
@@ -69,25 +70,34 @@ func (s *StdLogger) Debug(msg string, args ...any) { s.l.Debug(msg, args...) }
 // TestLogger is a Logger that captures log messages for use in tests.
 // It is safe for concurrent use.
 type TestLogger struct {
+	mu    sync.Mutex
 	Lines []string
 }
 
 // Info captures an info message.
 func (tl *TestLogger) Info(msg string, args ...any) {
+	tl.mu.Lock()
+	defer tl.mu.Unlock()
 	tl.Lines = append(tl.Lines, fmt.Sprintf("[INFO] "+msg, args...))
 }
 
 // Warn captures a warn message.
 func (tl *TestLogger) Warn(msg string, args ...any) {
+	tl.mu.Lock()
+	defer tl.mu.Unlock()
 	tl.Lines = append(tl.Lines, fmt.Sprintf("[WARN] "+msg, args...))
 }
 
 // Error captures an error message.
 func (tl *TestLogger) Error(msg string, args ...any) {
+	tl.mu.Lock()
+	defer tl.mu.Unlock()
 	tl.Lines = append(tl.Lines, fmt.Sprintf("[ERROR] "+msg, args...))
 }
 
 // Debug captures a debug message.
 func (tl *TestLogger) Debug(msg string, args ...any) {
+	tl.mu.Lock()
+	defer tl.mu.Unlock()
 	tl.Lines = append(tl.Lines, fmt.Sprintf("[DEBUG] "+msg, args...))
 }
