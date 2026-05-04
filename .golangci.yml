@@ -1,0 +1,91 @@
+# golangci-lint configuration for go-crazy-tools
+# Copyright 2024 The go-crazy-tools Authors
+# Licensed under the Apache License, Version 2.0
+
+run:
+  timeout: 5m
+  go: "1.22"
+  modules-download-mode: readonly
+
+linters:
+  enable:
+    - errcheck        # check for unchecked errors
+    - gosimple        # simplification suggestions
+    - govet           # go vet checks
+    - ineffassign     # detect ineffectual assignments
+    - staticcheck     # comprehensive static analysis
+    - unused          # detect unused code
+    - gofmt           # formatting
+    - goimports       # import ordering
+    - misspell        # spelling mistakes
+    - godot           # period at end of comments
+    - revive          # fast, configurable linter
+    - gocritic        # various opinionated checks
+    - nolintlint      # enforce proper nolint directives
+    - bodyclose       # check http body close
+    - contextcheck    # check context usage
+    - durationcheck   # check duration multiplications
+    - exportloopref   # check exported loop variables
+    - goconst         # find repeated strings
+    - godox           # TODO/FIXME/HACK comments
+    - gochecknoinits  # no init() functions
+    - nestif          # nested if complexity
+    - nilerr          # nil error returns
+    - prealloc        # slice preallocation
+    - tparallel       # detect missing t.Parallel in tests
+    - unconvert       # unnecessary type conversions
+    - unparam         # unused function parameters
+    - whitespace      # unnecessary blank lines
+
+linters-settings:
+  revive:
+    rules:
+      - name: exported
+        severity: warning
+      - name: var-naming
+        severity: warning
+      - name: error-return
+        severity: warning
+      - name: error-strings
+        severity: warning
+
+  gocritic:
+    enabled-tags:
+      - diagnostic
+      - style
+      - performance
+
+  misspell:
+    locale: US
+
+  godot:
+    scope: declarations
+    capital: true
+
+  nestif:
+    min-complexity: 5
+
+  godox:
+    keywords:
+      - TODO
+      - FIXME
+      - HACK
+      - BUG
+      - OPTIMIZE
+
+issues:
+  exclude-rules:
+    # Allow long lines in generated files
+    - path: "_generated\\.go"
+      linters:
+        - lll
+    # Allow godox in example files
+    - path: "examples/"
+      linters:
+        - godox
+    # Allow gochecknoinits in example/test files
+    - path: "_test\\.go"
+      linters:
+        - gochecknoinits
+  max-issues-per-linter: 0
+  max-same-issues: 0
